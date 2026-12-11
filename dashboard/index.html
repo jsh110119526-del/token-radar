@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to ranked board</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><span class="radar-mark" aria-hidden="true"></span>Token Launch Radar</a>
+      <nav aria-label="Main navigation">
+        <a href="#board">Rankings</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <span class="snapshot-badge"><i></i> Sealed snapshot <time id="snapshot-date" datetime="2026-11-14">2026-11-14</time></span>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <div class="eyebrow"><span></span> PROTOCOL RESEARCH</div>
+        <h1 id="hero-title">Token Launch <em>Radar</em></h1>
+        <p>Rank protocols with no token recorded by implied launch value. Open any row to assess the opportunity and see a conditional farm plan.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#board">Explore rankings <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#methodology">How scoring works <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section class="sector-panel" aria-labelledby="sector-title" hidden>
+        <div class="sector-head">
+          <div><h2 id="sector-title">Valuation by category</h2><p>Top four by total modeled FDV</p></div>
+          <span class="sector-unit">USD</span>
+        </div>
+        <div id="sectors"></div>
+      </section>
+    </section>
+
+    <section class="summary" aria-label="Snapshot summary" hidden>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <section id="board" class="board" aria-labelledby="board-title">
+      <div class="section-head">
+        <div>
+          <h2 id="board-title" tabindex="-1">Ranked board</h2>
+          <p>Ranks follow implied fully diluted valuation. Open a protocol for its evidence and plan.</p>
+        </div>
+        <button id="watch-only" class="watch-toggle" aria-pressed="false" hidden>Watchlist only</button>
+      </div>
+      <div id="data-status" class="fallback">
+        <h3>Snapshot preview</h3>
+        <!-- SNAPSHOT_PREVIEW -->
+        <p>The interactive board needs JavaScript and the generated data.js alongside the dashboard directory.</p>
+      </div>
+      <div class="board-panel" hidden>
+        <form class="filters" id="filters" role="search" aria-label="Filter protocols">
+          <label>Search
+            <span class="search-control"><span class="search-icon" aria-hidden="true"></span>
+              <input id="search" type="search" placeholder="Protocol or slug" autocomplete="off">
+            </span>
+          </label>
+          <label>Category<select id="category"></select></label>
+          <label>Chain<select id="chain"></select></label>
+          <label>Sort by
+            <select id="sort">
+              <option value="implied_value_usd">Implied FDV</option>
+              <option value="tvl_usd">TVL</option>
+              <option value="confidence_score">Confidence</option>
+              <option value="farm_score">Farm score</option>
+            </select>
+          </label>
+          <label class="range-label" for="min-tvl">
+            <span>Min. TVL <output id="tvl-label" for="min-tvl">Any</output></span>
+            <input id="min-tvl" type="range" min="0" max="1" step="1" value="0">
+          </label>
+          <button class="reset" id="reset-filters" type="button">Reset</button>
+        </form>
+        <div class="result-line">
+          <span id="results" role="status" aria-live="polite"></span>
+          <span class="rank-note"><i></i> Watchlist <span>·</span> Values in USD</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Ranked protocols table">
+          <table class="rank-table">
+            <thead><tr>
+              <th scope="col" class="rank-col">Rank</th>
+              <th scope="col" class="protocol-col">Protocol</th>
+              <th scope="col" class="category-col">Category</th>
+              <th scope="col" class="chain-col">Chains</th>
+              <th scope="col" class="tvl-col numeric" data-sort="tvl_usd">TVL / 7d</th>
+              <th scope="col" class="value-col numeric" data-sort="implied_value_usd" aria-sort="descending">Implied FDV</th>
+              <th scope="col" class="confidence-col numeric" data-sort="confidence_score">Confidence</th>
+              <th scope="col" class="farm-col numeric" data-sort="farm_score">Farm score</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination" aria-label="Board pagination">
+          <button id="prev-page" type="button">← Previous</button>
+          <span id="page-label"></span>
+          <button id="next-page" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="methodology" aria-labelledby="method-title">
+      <div class="section-head">
+        <div><h2 id="method-title">Methodology</h2><p>DefiLlama protocol snapshot taken on <time id="method-date" datetime="2026-11-14">2026-11-14</time> UTC.</p></div>
+        <span class="version">MODEL 2.0</span>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Implied fully diluted valuation</h3>
+          <p class="formula">TVL × category multiple × momentum × maturity × chain breadth × small-TVL factor × mega-TVL factor</p>
+          <dl class="definitions">
+            <div><dt>Momentum</dt><dd>1 + 0.005 × 7-day TVL change in percentage points, capped to −25 to +35. Missing change uses 0.</dd></div>
+            <div><dt>Maturity</dt><dd>0.78 + 0.22 × tracked age / 730 days, capped at 1×. Unknown age uses 180 days.</dd></div>
+            <div><dt>Chain breadth</dt><dd>+2.5% per additional reported chain after the first, capped at +12.5%. Missing chains use 1×.</dd></div>
+            <div><dt>Size</dt><dd>Small TVL scales logarithmically from 0.75× at $5M to 1× at $50M. Above $500M, multiply by 1 / (1 + 0.22 × ln(TVL / $500M)). Between $50M and $500M both factors equal 1×.</dd></div>
+          </dl>
+          <p>Values rank from highest to lowest, with slug ascending as the tie-break. Aggregates can include overlapping capital.</p>
+        </article>
+        <article class="method-card">
+          <h3>Confidence and farm score</h3>
+          <dl class="definitions">
+            <div><dt>Confidence · 100 points</dt><dd>35 for completeness (10 each for category, 7-day change and tracked age, 5 for chains), up to 30 on log TVL from $5M to $500M, up to 20 through 730 tracked days, and up to 15 through five chains. This measures evidence depth.</dd></div>
+            <div><dt>Modeled airdrop pool</dt><dd>Implied FDV × assumed community airdrop share. The pool is a scenario for the entire community.</dd></div>
+            <div><dt>Farm score</dt><dd>Confidence × opportunity × affordability, rounded. Opportunity is ln(1 + pool / $150K) ÷ ln(1 + $25M / $150K), capped at 1. Affordability is 1 / (1 + modeled 30-day cost / $40). Research-only rows score 0.</dd></div>
+            <div><dt>30-day cost</dt><dd>Midpoint of the fee band including entry and exit, plus 30 days of carry at a 5% annual rate on midpoint working capital. Time and losses are shown or discussed separately from the score.</dd></div>
+          </dl>
+        </article>
+        <article class="method-card">
+          <h3>Eligibility and exclusions</h3>
+          <p>Both CoinGecko ID and ticker must be absent. The official watchlist controls entry at or above its TVL floor because parent links were removed from the sealed file. Below the floor, parent status is unknown.</p>
+          <p>Visible exclusions cover version suffixes such as v2 and 2.0, Bridge, Canonical Bridge, Liquid Staking, Liquid Restaking, Restaked BTC and CEX, plus specified exchange prefixes and whole words wrapped, staked or staking.</p>
+          <dl id="exclusions" class="definitions audit"></dl>
+        </article>
+        <article class="method-card">
+          <h3>How to read the estimates</h3>
+          <p>Multiples and allocations are explicit scenario assumptions based on possible fee capture and incentive design. The snapshot supplies TVL and metadata. Fees, volume, FDV comparisons, public campaigns, launch odds and individual eligibility are unknown.</p>
+          <p>Tracked age starts on the first day in the index. Weekly TVL changes can reflect prices or migrations. A network’s appearance in the snapshot only signals reported TVL.</p>
+          <p>Plans use the first reported chain with modeled fees, or the first reported chain when no fee profile matches. Verify the deployment, current terms, fees and exit path before committing. Research-only plans use no working capital.</p>
+        </article>
+      </div>
+      <div class="method-card multiples">
+        <h3>Category assumptions</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Category valuation assumptions">
+          <table><thead><tr><th scope="col">Category group</th><th scope="col">FDV / TVL</th><th scope="col">Airdrop share</th><th scope="col">Reason for the prior</th></tr></thead>
+            <tbody>
+<!-- CATEGORY_ASSUMPTIONS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Token Launch Radar</span><span id="source">DefiLlama · frozen snapshot</span></footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-top"><span id="detail-context"></span><form method="dialog"><button class="close-detail" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></div>
+    <div class="detail-body" id="detail-body"></div>
+  </dialog>
+</body>
+</html>

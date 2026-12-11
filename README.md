@@ -1,5 +1,11 @@
 # Token Launch Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/jsh110119526-del/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/jsh110119526-del/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+Bounty: https://make.fun/bounty/token-radar-01
+
 An offline research board for the make.fun token-radar-01 bounty. It ranks protocols with no recorded token using the sealed DefiLlama snapshot from **2026-11-14 UTC**. Each row shows implied fully diluted valuation (FDV), confidence in the snapshot evidence, a hypothetical community airdrop pool, and a chain-specific 30-day activity plan.
 
 On the sealed input, it scans **758** protocols and ranks **178**, including all **40** official watchlist entries and **138** below the $50M watchlist floor.
